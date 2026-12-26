@@ -57,7 +57,7 @@ $('#previewImg')?.addEventListener('click', () => {
 $('#lightbox')?.addEventListener('click', () => { $('#lightbox').hidden = true; });
 
 // Copy buttons
-let siteConfig = { qq: '201880645', xianyu: '东禾OoO', githubUrl: '' };
+let siteConfig = { qq: '', xianyu: '东禾OoO', githubUrl: '' };
 $('#copyQqHero')?.addEventListener('click', () => copyText(siteConfig.qq, 'QQ 号 ' + siteConfig.qq));
 $('#copyQqBtn')?.addEventListener('click', () => copyText(siteConfig.qq, 'QQ 号 ' + siteConfig.qq));
 $('#copyXianyuBtn')?.addEventListener('click', () => copyText(siteConfig.xianyu, '闲鱼昵称 ' + siteConfig.xianyu));
@@ -93,8 +93,8 @@ async function loadStats() {
 
 function applyPublicData(d) {
   const fmt = n => Number(n || 0).toLocaleString('zh-CN');
-  $('#totalDownloads').textContent = fmt(d.total);
-  $('#stripDownloads').textContent = fmt(d.total);
+  const _td=$('#totalDownloads'); if(_td)_td.textContent = fmt(d.total);
+  const _sd=$('#stripDownloads'); if(_sd)_sd.textContent = fmt(d.total);
   $('#win64Downloads').textContent = fmt(d.byFile?.win64 || 0);
   $('#srcDownloads').textContent = fmt(d.byFile?.source || 0);
 
