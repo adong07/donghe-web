@@ -1,5 +1,5 @@
 'use strict';
-// Zero-dependency Node.js server for donghe official website + persistent download counter + admin dashboard.
+// Zero-dependency Node.js server for donghe official website + private download analytics.
 // Run: node server.js   (or PORT=8080 node server.js)
 const http = require('http');
 const fs = require('fs');
@@ -78,13 +78,40 @@ function detectOs(ua = '') {
 }
 function checkAdmin(req, cfg) {
   const got = Buffer.from(String(req.headers['x-admin-password'] || ''));
-  const exp = Buffer.from(String(cfg.adminPassword || ''));
+  const exp = Buffer.from(String(process.env.ADMIN_PASSWORD || cfg.adminPassword || ''));
   return got.length > 0 && got.length === exp.length && crypto.timingSafeEqual(got, exp);
 }
 function json(res, code, obj) {
   const body = JSON.stringify(obj);
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(body);
+}
+
+function sanitizePublicFiles(files = {}) {
+  const out = {};
+  for (const [k, v] of Object.entries(files)) {
+    if (!v) continue;
+    out[k] = {
+      label: v.label || '',
+      filename: v.filename || '',
+      sizeText: v.sizeText || '',
+      sha256: v.sha256 || ''
+    };
+  }
+  return out;
+}
+
+function resolveLocalDownload(id, meta) {
+  const candidates = [path.basename(meta.filename || '')];
+  if (id === 'source') {
+    candidates.push('donghe-source-v1.7.0.zip', 'donghe-源码.zip');
+  }
+  for (const name of candidates) {
+    if (!name) continue;
+    const p = path.join(DOWNLOADS_DIR, name);
+    if (fs.existsSync(p) && fs.statSync(p).isFile()) return p;
+  }
+  return null;
 }
 
 function recordDownload(req, id) {
@@ -140,23 +167,20 @@ const server = http.createServer(async (req, res) => {
     const u = new URL(req.url, 'http://localhost');
     const pathname = decodeURIComponent(u.pathname);
 
-    // Public stats + public site config
-    if (req.method === 'GET' && pathname === '/api/stats') {
+    // Public site metadata ONLY — download counts are NEVER exposed publicly!
+    if (req.method === 'GET' && (pathname === '/api/public' || pathname === '/api/stats')) {
       const cfg = readConfig();
-      const st = readStats();
       return json(res, 200, {
-        total: st.total || 0,
-        byFile: st.byFile || {},
         version: cfg.version,
         releaseDate: cfg.releaseDate,
         githubUrl: cfg.githubUrl,
-        qq: cfg.qq,
-        xianyu: cfg.xianyu,
-        files: cfg.files
+        qq: cfg.qq || '',
+        xianyu: cfg.xianyu || '',
+        files: sanitizePublicFiles(cfg.files)
       });
     }
 
-    // Tracked download endpoint
+    // Tracked download endpoint: records silently, prefers local downloads/ file, falls back to externalUrl
     if (req.method === 'GET' && pathname.startsWith('/api/download/')) {
       const id = pathname.slice('/api/download/'.length);
       const cfg = readConfig();
@@ -164,52 +188,51 @@ const server = http.createServer(async (req, res) => {
       if (!meta) return json(res, 404, { error: '未知的下载包标识' });
       recordDownload(req, id);
 
+      const localPath = resolveLocalDownload(id, meta);
+      if (localPath) {
+        const stat = fs.statSync(localPath);
+        const range = req.headers.range;
+        const downloadName = path.basename(meta.filename || localPath);
+        const disp = `attachment; filename*=UTF-8''${encodeURIComponent(downloadName)}`;
+        if (range) {
+          const m = /^bytes=(\d*)-(\d*)$/.exec(range);
+          if (m) {
+            const start = m[1] ? parseInt(m[1], 10) : 0;
+            const end = m[2] ? Math.min(parseInt(m[2], 10), stat.size - 1) : stat.size - 1;
+            if (start <= end && start < stat.size) {
+              res.writeHead(206, {
+                'Content-Type': 'application/zip',
+                'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+                'Accept-Ranges': 'bytes',
+                'Content-Length': end - start + 1,
+                'Content-Disposition': disp
+              });
+              return fs.createReadStream(localPath, { start, end }).pipe(res);
+            }
+          }
+        }
+        res.writeHead(200, {
+          'Content-Type': 'application/zip',
+          'Content-Length': stat.size,
+          'Accept-Ranges': 'bytes',
+          'Content-Disposition': disp
+        });
+        return fs.createReadStream(localPath).pipe(res);
+      }
+
       if (meta.externalUrl && /^https?:\/\//i.test(meta.externalUrl)) {
         res.writeHead(302, { Location: meta.externalUrl, 'Cache-Control': 'no-store' });
         return res.end();
       }
-      const localPath = path.join(DOWNLOADS_DIR, path.basename(meta.filename));
-      if (!fs.existsSync(localPath)) {
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(`<!doctype html><meta charset="utf-8"><body style="font-family:sans-serif;max-width:560px;margin:60px auto;padding:0 20px;line-height:1.8">
-          <h2>下载文件尚未上传至服务器</h2>
-          <p>本次下载次数已记录成功。请站长完成以下任一步骤即可正常下载：</p>
-          <ol>
-            <li>将 <code>${meta.filename}</code> 上传到服务器网站目录的 <code>downloads/</code> 文件夹中；</li>
-            <li>或者登录 <a href="/admin.html">下载统计后台</a>，直接填写 GitHub Release 直链（省服务器带宽）。</li>
-          </ol>
-          <p><a href="/">← 返回官网</a></p></body>`);
-      }
-      const stat = fs.statSync(localPath);
-      const range = req.headers.range;
-      const disp = `attachment; filename*=UTF-8''${encodeURIComponent(meta.filename)}`;
-      if (range) {
-        const m = /^bytes=(\d*)-(\d*)$/.exec(range);
-        if (m) {
-          const start = m[1] ? parseInt(m[1], 10) : 0;
-          const end = m[2] ? Math.min(parseInt(m[2], 10), stat.size - 1) : stat.size - 1;
-          if (start <= end && start < stat.size) {
-            res.writeHead(206, {
-              'Content-Type': 'application/zip',
-              'Content-Range': `bytes ${start}-${end}/${stat.size}`,
-              'Accept-Ranges': 'bytes',
-              'Content-Length': end - start + 1,
-              'Content-Disposition': disp
-            });
-            return fs.createReadStream(localPath, { start, end }).pipe(res);
-          }
-        }
-      }
-      res.writeHead(200, {
-        'Content-Type': 'application/zip',
-        'Content-Length': stat.size,
-        'Accept-Ranges': 'bytes',
-        'Content-Disposition': disp
-      });
-      return fs.createReadStream(localPath).pipe(res);
+
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(`<!doctype html><meta charset="utf-8"><body style="font-family:sans-serif;max-width:520px;margin:70px auto;padding:0 20px;line-height:1.8;color:#1b353c">
+        <h2>下载资源暂时不可用</h2>
+        <p>请稍后再试，或前往 GitHub Releases 页面直接获取最新版本。</p>
+        <p><a href="/">← 返回官网首页</a></p></body>`);
     }
 
-    // Admin stats endpoint
+    // Admin-only download stats endpoint (password required)
     if (req.method === 'GET' && pathname === '/api/admin/stats') {
       const cfg = readConfig();
       if (!checkAdmin(req, cfg)) return json(res, 401, { error: '后台密码错误' });
@@ -226,6 +249,10 @@ const server = http.createServer(async (req, res) => {
         byFile: st.byFile || {},
         daily14,
         recent: st.recent || [],
+        localFiles: {
+          win64: Boolean(resolveLocalDownload('win64', cfg.files?.win64 || {})),
+          source: Boolean(resolveLocalDownload('source', cfg.files?.source || {}))
+        },
         config: safeCfg
       });
     }
@@ -236,8 +263,8 @@ const server = http.createServer(async (req, res) => {
       if (!checkAdmin(req, cfg)) return json(res, 401, { error: '后台密码错误' });
       const body = await readBody(req);
       if (body.version) cfg.version = String(body.version).slice(0, 32);
-      if (body.qq) cfg.qq = String(body.qq).slice(0, 32);
-      if (body.xianyu) cfg.xianyu = String(body.xianyu).slice(0, 40);
+      if (typeof body.qq === 'string') cfg.qq = body.qq.trim().slice(0, 32);
+      if (typeof body.xianyu === 'string') cfg.xianyu = body.xianyu.trim().slice(0, 40);
       if (typeof body.githubUrl === 'string' && (!body.githubUrl || /^https?:\/\//i.test(body.githubUrl))) cfg.githubUrl = body.githubUrl.slice(0, 260);
       if (typeof body.win64ExternalUrl === 'string' && (!body.win64ExternalUrl || /^https?:\/\//i.test(body.win64ExternalUrl))) cfg.files.win64.externalUrl = body.win64ExternalUrl.slice(0, 500);
       if (typeof body.srcExternalUrl === 'string' && (!body.srcExternalUrl || /^https?:\/\//i.test(body.srcExternalUrl))) cfg.files.source.externalUrl = body.srcExternalUrl.slice(0, 500);
@@ -264,5 +291,5 @@ const server = http.createServer(async (req, res) => {
 const PORT = Number(process.env.PORT || readConfig().port || 3000);
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`donghe official website running at http://127.0.0.1:${PORT}`);
-  console.log(`Admin stats dashboard: http://127.0.0.1:${PORT}/admin.html`);
+  console.log(`Private admin dashboard: http://127.0.0.1:${PORT}/admin.html`);
 });

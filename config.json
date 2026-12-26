@@ -2,24 +2,24 @@
   "port": 3000,
   "version": "v1.7.0",
   "releaseDate": "2026-12-26",
-  "githubUrl": "https://github.com/YOUR_USERNAME/DongheToolbox",
+  "githubUrl": "https://github.com/adong07/DongheToolbox",
   "qq": "",
   "xianyu": "东禾OoO",
-  "adminPassword": "donghe2026",
+  "adminPassword": "",
   "files": {
     "win64": {
       "label": "Windows x64 开箱即用正式版",
       "filename": "donghe-Windows-x64.zip",
       "sizeText": "128.8 MB",
       "sha256": "f4932f9f38ff9c8f939506528d2c23060d2427892b7afb783cdb160bce5e2081",
-      "externalUrl": ""
+      "externalUrl": "https://github.com/adong07/DongheToolbox/releases/download/v1.7.0/donghe-Windows-x64.zip"
     },
     "source": {
       "label": "完整开源源码包 (C# + WebView2)",
-      "filename": "donghe-源码.zip",
+      "filename": "donghe-source-v1.7.0.zip",
       "sizeText": "3.3 MB",
       "sha256": "9ed6140bd6af360176f9a103f6133eb1da5fdd3d10992672a7cbdb8aad7c1f85",
-      "externalUrl": ""
+      "externalUrl": "https://github.com/adong07/DongheToolbox/releases/download/v1.7.0/donghe-source-v1.7.0.zip"
     }
   }
 }
