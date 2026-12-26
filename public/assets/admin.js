@@ -7,9 +7,24 @@ function showToast(msg) {
   const el = $('#toast');
   el.textContent = msg;
   el.hidden = false;
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = '';
   clearTimeout(showToast.t);
-  showToast.t = setTimeout(() => { el.hidden = true; }, 2800);
+  showToast.t = setTimeout(() => { el.hidden = true; }, 2600);
 }
+
+// Q弹 click physics
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.jelly');
+  if (!el) return;
+  const cls = el.classList.contains('bubbleCard') ? 'is-card-boing' : 'is-boing';
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+  clearTimeout(el._boingTimer);
+  el._boingTimer = setTimeout(() => el.classList.remove(cls), 620);
+});
 
 if (localStorage.getItem('donghe_theme') === 'dark') document.documentElement.classList.add('dark');
 $('#themeBtn')?.addEventListener('click', () => {
@@ -19,7 +34,7 @@ $('#themeBtn')?.addEventListener('click', () => {
 
 async function detectApi() {
   try {
-    const r = await fetch('/api/stats', { cache: 'no-store' });
+    const r = await fetch('/api/public', { cache: 'no-store' });
     if (r.ok && (r.headers.get('content-type') || '').includes('json')) { API_MODE = 'node'; return; }
   } catch {}
   API_MODE = 'php';
@@ -49,11 +64,22 @@ function renderDashboard(d) {
   $('#kSource').textContent = fmt(d.byFile?.source || 0);
   $('#lastRefresh').textContent = '最近刷新：' + new Date().toLocaleTimeString('zh-CN');
 
+  // Hosting mode indicator pills
+  if (d.localFiles && $('#fileStatusRow')) {
+    const wMode = d.localFiles.win64 ? '正式版：服务器本地直链' : '正式版：GitHub 外链跳转';
+    const sMode = d.localFiles.source ? '源码包：服务器本地直链' : '源码包：GitHub 外链跳转';
+    $('#fileStatusRow').innerHTML = `
+      <span class="bubblePill accent"><i class="pulseDot"></i>${esc(wMode)}</span>
+      <span class="bubblePill">${esc(sMode)}</span>
+      <span class="bubblePill">公开页隐藏统计：已开启</span>
+    `;
+  }
+
   // 14-day chart
   const series = d.daily14 || [];
   const maxVal = Math.max(1, ...series.map(x => x.count));
   $('#chartBox').innerHTML = series.map(x => {
-    const h = Math.max(4, Math.round((x.count / maxVal) * 130));
+    const h = Math.max(8, Math.round((x.count / maxVal) * 138));
     return `<div class="barCol" title="${esc(x.date)}：${x.count} 次"><span class="barVal">${x.count}</span><div class="bar" style="height:${h}px"></div><span class="barLbl">${esc(x.date.slice(5))}</span></div>`;
   }).join('');
 
@@ -61,7 +87,7 @@ function renderDashboard(d) {
   const rows = d.recent || [];
   $('#recentBody').innerHTML = rows.length
     ? rows.map(r => `<tr><td>${esc(r.time)}</td><td><b>${esc(r.file)}</b></td><td><code>${esc(r.maskedIp)}</code></td><td>${esc(r.os)}</td><td>${esc(r.referer || '直接访问')}</td></tr>`).join('')
-    : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">暂无下载记录，去官网点击一次下载即可看到实时统计！</td></tr>';
+    : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:26px">暂无下载记录，去官网点击一次下载即可在此私密查看实时统计！</td></tr>';
 
   // Config form
   if (d.config) {
@@ -90,7 +116,7 @@ $('#loginForm').addEventListener('submit', async e => {
     await detectApi();
     await loadDashboard();
     sessionStorage.setItem('donghe_admin_pass', adminPass);
-    showToast('登录成功');
+    showToast('验证通过，已进入私密后台');
   } catch (err) {
     adminPass = '';
     showToast(err.message || '密码错误');
