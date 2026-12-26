@@ -170,3 +170,5 @@ th{background:var(--surface2);color:var(--muted);font-weight:600;position:sticky
 @media(max-width:600px){
   .bento,.statsStrip,.kpiGrid{grid-template-columns:1fr}.hero{padding-top:34px}
 }
+
+.lightbox[hidden],.toast[hidden]{display:none!important}
