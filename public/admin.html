@@ -3,70 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>下载统计后台 · donghe 东禾工具箱</title>
+  <title>私密统计后台 · donghe 东禾工具箱</title>
+  <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-  <div class="bgGlow" aria-hidden="true"></div>
-  <header class="topbar">
-    <div class="wrap topInner">
-      <a class="brand" href="/">
+  <div class="auroraLayer" aria-hidden="true">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="navDock">
+    <header class="capsuleNav">
+      <a class="brand jelly" href="/">
         <img src="/assets/logo.png" alt="donghe logo">
-        <span><b>donghe</b><small>下载数据统计后台</small></span>
+        <span><b>donghe</b><small>私密下载数据后台</small></span>
       </a>
-      <div class="topActions">
-        <a class="btn ghost sm" href="/">返回官网</a>
-        <button class="btn iconBtn" id="themeBtn" title="切换主题">◐</button>
-        <button class="btn soft sm" id="logoutBtn" hidden>退出登录</button>
+      <div class="navActions">
+        <a class="qBtn glass sm jelly" href="/">返回官网</a>
+        <button class="qBtn iconCircle jelly" id="themeBtn" title="切换主题" aria-label="切换主题">◐</button>
+        <button class="qBtn soft sm jelly" id="logoutBtn" hidden>退出登录</button>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <main>
-    <div class="loginCard" id="loginView">
-      <span class="pill accent">管理员验证</span>
-      <h1>登录下载统计后台</h1>
-      <p>输入 <code>config.json</code> 中设置的后台管理密码（默认密码：<code>donghe2026</code>，部署后请立即修改）。</p>
+    <div class="bubbleCard loginBubble" id="loginView">
+      <span class="bubblePill accent"><i class="pulseDot"></i>仅站长可见</span>
+      <h1>登录私密统计后台</h1>
+      <p>官网公开页面与公开接口均已完全隐藏下载数量，只有在此输入管理员密码后方可查看实时下载统计。</p>
       <form id="loginForm">
-        <label class="field" for="passInput">后台密码</label>
-        <input class="input" id="passInput" type="password" autocomplete="current-password" placeholder="请输入后台管理密码" required>
-        <div class="row" style="margin-top:16px">
-          <button class="btn primary full" type="submit">进入统计后台</button>
+        <label class="field" for="passInput">管理员密码</label>
+        <input class="qInput" id="passInput" type="password" autocomplete="current-password" placeholder="请输入后台管理密码" required>
+        <div class="row" style="margin-top:18px">
+          <button class="qBtn primary full jelly" type="submit">验证并进入后台</button>
         </div>
       </form>
     </div>
 
     <div class="adminWrap" id="dashView" hidden>
-      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <div class="row" style="justify-content:space-between;margin-bottom:14px">
         <div>
-          <h1 style="margin:0;font-size:24px">东禾工具箱 · 下载量实时监控</h1>
+          <h1 style="margin:0;font-size:26px;font-weight:900">东禾工具箱 · 下载量私密看板</h1>
           <span style="font-size:13px;color:var(--muted)" id="lastRefresh">正在加载…</span>
         </div>
         <div class="row">
-          <button class="btn soft sm" id="refreshBtn">刷新数据</button>
-          <button class="btn outline sm" id="exportCsvBtn">导出下载记录 (CSV)</button>
+          <button class="qBtn soft sm jelly" id="refreshBtn">刷新数据</button>
+          <button class="qBtn glass sm jelly" id="exportCsvBtn">导出下载记录 (CSV)</button>
         </div>
       </div>
 
+      <div class="statusRow" id="fileStatusRow"></div>
+
       <div class="kpiGrid">
-        <div class="kpi"><small>累计总下载</small><b id="kTotal">0</b></div>
-        <div class="kpi"><small>今日下载</small><b id="kToday">0</b></div>
-        <div class="kpi"><small>近 7 天下载</small><b id="k7d">0</b></div>
-        <div class="kpi"><small>独立下载访客 (IP)</small><b id="kUnique">0</b></div>
+        <div class="bubbleCard kpiBubble jelly"><small>累计总下载</small><b id="kTotal">0</b></div>
+        <div class="bubbleCard kpiBubble jelly"><small>今日下载</small><b id="kToday">0</b></div>
+        <div class="bubbleCard kpiBubble jelly"><small>近 7 天下载</small><b id="k7d">0</b></div>
+        <div class="bubbleCard kpiBubble jelly"><small>独立下载访客 (IP)</small><b id="kUnique">0</b></div>
       </div>
 
       <div class="kpiGrid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0">
-        <div class="kpi"><small>Windows x64 正式版下载</small><b id="kWin64">0</b></div>
-        <div class="kpi"><small>完整源码包下载</small><b id="kSource">0</b></div>
+        <div class="bubbleCard kpiBubble jelly"><small>Windows x64 正式版下载</small><b id="kWin64">0</b></div>
+        <div class="bubbleCard kpiBubble jelly"><small>完整开源源码包下载</small><b id="kSource">0</b></div>
       </div>
 
-      <section class="panel">
+      <section class="bubbleCard panelBubble">
         <h2>近 14 天下载趋势</h2>
         <div class="chartBox" id="chartBox"></div>
       </section>
 
-      <section class="panel">
+      <section class="bubbleCard panelBubble">
         <h2>最近下载记录（最多显示 100 条）</h2>
         <div class="tblWrap">
           <table>
@@ -78,23 +86,23 @@
         </div>
       </section>
 
-      <section class="panel">
-        <h2>站点与外链直连配置（在线保存）</h2>
-        <p style="font-size:13px;color:var(--muted);margin:-6px 0 12px">
-          如果不把 128 MB 压缩包放在本服务器，可将 <b>GitHub Release 直链 / 网盘直链</b> 填入下方「外部下载直链」：访客点击下载时仍会先由本后台精确统计次数，再自动跳转至外链高速下载，完全不耗服务器带宽！
+      <section class="bubbleCard panelBubble">
+        <h2>站点与下载通道配置（在线保存）</h2>
+        <p style="font-size:13px;color:var(--muted);margin:-6px 0 14px">
+          <b>优先规则</b>：服务器 <code>downloads/</code> 目录存在安装包时优先本机直链下载；若未上传至本机，则自动统计后跳转至下方外部直链（GitHub Release）。留空「作者 QQ / 闲鱼」即可在公开官网隐藏对应项。
         </p>
         <form id="cfgForm">
           <div class="cfgGrid">
-            <div><label class="field">版本号</label><input class="input" id="cVersion"></div>
-            <div><label class="field">QQ 联系方式</label><input class="input" id="cQq"></div>
-            <div><label class="field">GitHub 仓库链接</label><input class="input" id="cGithub" placeholder="https://github.com/你的用户名/DongheToolbox"></div>
-            <div><label class="field">闲鱼昵称</label><input class="input" id="cXianyu"></div>
-            <div><label class="field">正式版外部下载直链（留空则读取服务器 downloads/ 目录）</label><input class="input" id="cWinUrl" placeholder="https://github.com/.../releases/download/v1.7.0/donghe-Windows-x64.zip"></div>
-            <div><label class="field">源码包外部下载直链（留空则读取服务器 downloads/ 目录）</label><input class="input" id="cSrcUrl" placeholder="https://github.com/.../releases/download/v1.7.0/donghe-源码.zip"></div>
-            <div><label class="field">修改后台管理密码（留空不改）</label><input class="input" id="cNewPass" type="password" placeholder="输入新密码以修改"></div>
+            <div><label class="field">版本号</label><input class="qInput" id="cVersion"></div>
+            <div><label class="field">GitHub 仓库链接</label><input class="qInput" id="cGithub" placeholder="https://github.com/adong07/DongheToolbox"></div>
+            <div><label class="field">作者 QQ（留空则公开页隐藏）</label><input class="qInput" id="cQq" placeholder="留空不显示"></div>
+            <div><label class="field">闲鱼昵称（留空则公开页隐藏）</label><input class="qInput" id="cXianyu" placeholder="留空不显示"></div>
+            <div><label class="field">正式版备用外部直链</label><input class="qInput" id="cWinUrl" placeholder="https://github.com/.../donghe-Windows-x64.zip"></div>
+            <div><label class="field">源码包备用外部直链</label><input class="qInput" id="cSrcUrl" placeholder="https://github.com/.../donghe-source-v1.7.0.zip"></div>
+            <div><label class="field">修改后台密码（留空不改，至少 6 位）</label><input class="qInput" id="cNewPass" type="password" placeholder="输入新密码以修改"></div>
           </div>
-          <div class="row" style="margin-top:16px">
-            <button class="btn primary" type="submit">保存站点配置</button>
+          <div class="row" style="margin-top:18px">
+            <button class="qBtn primary jelly" type="submit">保存站点配置</button>
           </div>
         </form>
       </section>

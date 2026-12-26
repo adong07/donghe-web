@@ -4,86 +4,118 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>donghe · 东禾工具箱 — AI 智能自救砖与全能 Android 刷机工作台</title>
-  <meta name="description" content="东禾工具箱（donghe）是一款开源免费的 Windows x64 Android 刷机与救砖工具箱，集成 AI 智能自救砖、高通 9008 / 联发科 MTK 深度提取与字库备份、ADB Shell 流式提取、独立彩色 CMD 命令行、全品牌 OTA 镜像解包与多品牌官方 BL 解锁。">
+  <meta name="description" content="东禾工具箱（donghe）是一款开源免费的 Windows x64 Android 刷机与救砖工作台，集成 AI 智能自救砖、高通 9008 / 联发科 MTK 深度提取与字库备份、ADB Shell 流式提取、独立彩色 CMD 命令行与多品牌官方 BL 解锁。">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-  <div class="bgGlow" aria-hidden="true"></div>
+  <!-- Ambient Aurora + Live Interactive Bubble Canvas -->
+  <div class="auroraLayer" aria-hidden="true">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <canvas id="bubbleCanvas" aria-hidden="true"></canvas>
 
-  <header class="topbar">
-    <div class="wrap topInner">
-      <a class="brand" href="#top">
+  <!-- Floating Capsule Bubble Navigation -->
+  <div class="navDock">
+    <header class="capsuleNav">
+      <a class="brand jelly" href="#top">
         <img src="/assets/logo.png" alt="donghe logo">
         <span><b>donghe</b><small>东禾工具箱</small></span>
       </a>
-      <nav class="nav">
-        <a href="#ai-rescue">AI 自救砖</a>
-        <a href="#features">核心功能</a>
-        <a href="#gallery">界面预览</a>
-        <a href="#download">立即下载</a>
-        <a href="#contact">联系交流</a>
+      <nav class="navLinks" aria-label="主导航">
+        <a class="jelly" href="#ai-rescue">AI 自救砖</a>
+        <a class="jelly" href="#features">核心模块</a>
+        <a class="jelly" href="#gallery">界面预览</a>
+        <a class="jelly" href="#download">免费下载</a>
+        <a class="jelly" href="#about">开源与作者</a>
       </nav>
-      <div class="topActions">
-        <a class="btn ghost sm" id="navGithub" href="https://github.com/YOUR_USERNAME/DongheToolbox" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+      <div class="navActions">
+        <a class="qBtn glass sm jelly" id="navGithub" href="https://github.com/adong07/DongheToolbox" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
           GitHub
         </a>
-        <button class="btn iconBtn" id="themeBtn" title="切换深色/浅色模式" aria-label="切换主题">◐</button>
-        <a class="btn primary sm" href="#download">立即下载</a>
+        <button class="qBtn iconCircle jelly" id="themeBtn" title="切换深色/浅色气泡主题" aria-label="切换主题">◐</button>
+        <a class="qBtn primary sm jelly" href="#download">立即下载</a>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <main id="top">
     <!-- Hero -->
     <section class="hero">
       <div class="wrap">
-        <div class="heroBadgeRow">
-          <span class="pill accent" id="heroVersion">v1.7.0 正式版 · Windows x64</span>
+        <div class="heroPills">
+          <span class="bubblePill accent jelly" id="heroVersion"><i class="pulseDot"></i>v1.7.0 正式版 · Windows x64</span>
+          <span class="bubblePill jelly">开源免费 · 无广告零遥测</span>
         </div>
-        <h1 class="heroTitle">AI 智能自救砖<br><span>一站式 Android 刷机与提取工作台</span></h1>
-        <p class="heroSub">
+
+        <h1 class="heroTitle heroPop">
+          AI 智能自救砖<br>
+          <span class="grad">一站式 Android 刷机与提取工作台</span>
+        </h1>
+
+        <p class="heroSub heroPop" style="--d:70ms">
           集成 <b>AI 智能自救砖</b>、<b>高通 9008 / 联发科 MTK 深度提取与字库备份</b>、<b>ADB Shell 流式提取</b>、<b>独立彩色 CMD</b>、<b>全品牌 OTA 镜像解包</b> 与 <b>多品牌官方 BL 解锁</b>。<br>
-          内附全套平台工具与 540+ 品牌芯片引导资源包，解压即用，不再来回切换十几个软件。
+          内附全套平台工具与 546 套品牌芯片引导资源包，解压即用，告别来回切换十几个软件。
         </p>
-        <div class="heroCtas">
-          <a class="btn primary lg" id="heroDownloadBtn" href="#download">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+
+        <div class="heroCtas heroPop" style="--d:130ms">
+          <a class="qBtn primary lg jelly" id="heroDownloadBtn" href="/api/download/win64">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
             下载 Windows x64 正式版
             <small id="heroFileSize">128.8 MB</small>
           </a>
-          <a class="btn outline lg" id="heroGithubBtn" href="https://github.com/YOUR_USERNAME/DongheToolbox" target="_blank" rel="noopener">
-            查看 GitHub 开源项目
+          <a class="qBtn glass lg jelly" id="heroGithubBtn" href="https://github.com/adong07/DongheToolbox" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            访问 GitHub 开源仓库
           </a>
         </div>
 
-        <!-- Interactive Preview Frame -->
-        <div class="previewShell" id="gallery">
-          <div class="previewBar">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <div class="previewTabs" id="previewTabs">
-              <button class="on" data-img="home.png" data-cap="浅色首页 · 小禾 3D 助手与快捷工作台">首页概览</button>
-              <button data-img="rescue.png" data-cap="AI 智能自救砖 · 免开 USB 调试识别 Fastboot / Recovery / Sideload">AI 自救砖</button>
-              <button data-img="deep-qcom.png" data-cap="高通 9008 深度提取 · 刷机匣式 LUN 分组分区表 + 一键字库备份 (+XML)">高通 9008</button>
-              <button data-img="deep-mtk.png" data-cap="联发科 MTK 深度提取 · 支持 V5/V6 机型 PGPT 读取与字库备份">联发科 MTK</button>
-              <button data-img="desk.png" data-cap="CMD 命令台 · 一键弹出独立彩色 ADB/Fastboot 命令行窗口">独立 CMD</button>
-              <button data-img="hub-payload.png" data-cap="全品牌 OTA / payload.bin 镜像解包 · 一键提取 boot / init_boot">镜像解包</button>
-              <button data-img="unlock.png" data-cap="多品牌官方 BL 解锁 · 小米 / 一加 / 联想拯救者 / 摩托罗拉 / 国产">解锁 BL</button>
-              <button data-img="home-dark.png" data-cap="深色护眼模式 · 自动适配高分屏">深色主题</button>
+        <!-- Interactive Bubble Preview Showcase -->
+        <div class="bubbleCard showcaseBubble heroPop" id="gallery" style="--d:190ms">
+          <div class="showcaseTop">
+            <div class="macBubbles" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="tabRail" id="previewTabs">
+              <button class="tabPill jelly on" data-img="home.png" data-cap="浅色首页 · 小禾 3D 助手与快捷工作台">首页概览</button>
+              <button class="tabPill jelly" data-img="rescue.png" data-cap="AI 智能自救砖 · 免开 USB 调试识别 Fastboot / Recovery / Sideload">AI 自救砖</button>
+              <button class="tabPill jelly" data-img="deep-qcom.png" data-cap="高通 9008 深度提取 · 按 LUN 分组读取 GPT 分区表 + 一键字库备份 (+XML)">高通 9008</button>
+              <button class="tabPill jelly" data-img="deep-mtk.png" data-cap="联发科 MTK 深度提取 · 支持 V5/V6 机型 PGPT 读取与字库备份">联发科 MTK</button>
+              <button class="tabPill jelly" data-img="deep-adb.png" data-cap="ADB Shell 流式分区提取 · 直接写入电脑硬盘，零占用手机存储">ADB 提取</button>
+              <button class="tabPill jelly" data-img="desk.png" data-cap="CMD 命令台 · 一键弹出独立彩色 ADB/Fastboot 命令行窗口">独立 CMD</button>
+              <button class="tabPill jelly" data-img="hub-payload.png" data-cap="全品牌 OTA / payload.bin 镜像解包 · 一键提取 boot / init_boot">镜像解包</button>
+              <button class="tabPill jelly" data-img="unlock.png" data-cap="多品牌官方 BL 解锁 · 小米 / 一加 / 联想拯救者 / 摩托罗拉 / 国产">解锁 BL</button>
+              <button class="tabPill jelly" data-img="home-dark.png" data-cap="深色护眼模式 · 自适应高分屏显示">深色主题</button>
             </div>
           </div>
-          <div class="previewStage">
+          <div class="stageFrame" id="stageFrame">
             <img id="previewImg" src="/assets/home.png" alt="东禾工具箱界面预览">
-            <div class="previewCap" id="previewCap">浅色首页 · 小禾 3D 助手与快捷工作台</div>
+            <div class="stageCap">
+              <span id="previewCap">浅色首页 · 小禾 3D 助手与快捷工作台</span>
+              <span class="zoomTag">点击大图预览</span>
+            </div>
           </div>
         </div>
 
-        <!-- Metrics Strip -->
-        <div class="statsStrip">
-          <div class="statBox"><b>200 项</b><span>自动化安全与实包测试</span></div>
-          <div class="statBox"><b>546 套</b><span>内置高通 / 联发科引导配置</span></div>
-          <div class="statBox"><b>1,329 条</b><span>小米 / 红米 / 一加官方固件索引</span></div>
+        <!-- 4 Highlight Bubble Orbs (Pure capability specs, no download count!) -->
+        <div class="orbMetrics">
+          <div class="bubbleCard metricBubble jelly reveal" style="--d:60ms">
+            <b>AI 双引擎</b>
+            <span>本地规则 + 大模型智能自救砖</span>
+          </div>
+          <div class="bubbleCard metricBubble jelly reveal" style="--d:130ms">
+            <b>546 套</b>
+            <span>内置高通 9008 / 联发科引导配置</span>
+          </div>
+          <div class="bubbleCard metricBubble jelly reveal" style="--d:200ms">
+            <b>1,329 条</b>
+            <span>小米 / 红米 / 一加官方固件索引</span>
+          </div>
+          <div class="bubbleCard metricBubble jelly reveal" style="--d:270ms">
+            <b>200 项</b>
+            <span>自动化安全与实包校验全部通过</span>
+          </div>
         </div>
       </div>
     </section>
@@ -91,139 +123,158 @@
     <!-- AI Self-Rescue Spotlight -->
     <section class="section" id="ai-rescue">
       <div class="wrap">
-        <div class="spotlight">
+        <div class="bubbleCard spotBubble reveal">
           <div class="spotText">
-            <span class="pill accent">主打核心能力</span>
+            <span class="bubblePill accent"><i class="pulseDot"></i>主打核心能力</span>
             <h2>AI 智能自救砖<br>不开机也能稳妥救回</h2>
-            <p>手机卡开机动画、OTA 更新中断、刷错 <code>boot.img</code> / <code>init_boot.img</code>？东禾工具箱无需提前在系统里开启 USB 调试，直接读取 Fastboot、原厂 Recovery 或 Sideload 实机信息。</p>
-            <ul class="checkList">
-              <li><b>本地规则 + AI 模型双引擎</b>：支持离线诊断，也可接入 DeepSeek、本地 Ollama 或自定义 OpenAI 兼容接口。</li>
-              <li><b>严谨安全防呆机制</b>：AI 仅做故障分析与路线建议，工具箱独立核验设备代号、销售地区、槽位与防回滚，绝不乱刷。</li>
-              <li><b>仅修复受损分区</b>：刷错启动镜像时可流式从官方线刷包仅提取 <code>boot</code> / <code>init_boot</code> 恢复，优先保住个人数据。</li>
-              <li><b>底层端口实时监测</b>：自动检测高通 9008、联发科 BROM/PreLoader、紫光展锐 SPD 端口并可导出维修报告。</li>
+            <p>手机卡开机动画、OTA 更新中断、刷错 <code>boot.img</code> / <code>init_boot.img</code>？无需提前在系统里开启 USB 调试，直接读取 Fastboot、原厂 Recovery 或 Sideload 实机信息。</p>
+            <ul class="checkBubbles">
+              <li><span class="checkDot">✓</span><span><b>本地规则 + AI 大模型双引擎</b>：支持离线诊断，也可接入 DeepSeek、本机 Ollama 或任意 OpenAI 兼容接口。</span></li>
+              <li><span class="checkDot">✓</span><span><b>严格安全防呆校验</b>：AI 仅负责故障诊断与路线建议，工具箱独立核验设备代号、地区分支、槽位与防回滚，绝不盲目乱刷。</span></li>
+              <li><span class="checkDot">✓</span><span><b>流式保数据修复</b>：刷错启动镜像时可从官方线刷包流式仅提取 <code>boot</code> / <code>init_boot</code> 恢复，优先保住个人数据。</span></li>
+              <li><span class="checkDot">✓</span><span><b>底层端口实时监测</b>：自动检测高通 9008、联发科 BROM/PreLoader、紫光展锐 SPD 端口，直通深度提取与字库备份。</span></li>
             </ul>
           </div>
-          <div class="spotVisual">
+          <div class="spotVisual jelly" data-zoom-src="/assets/rescue.png">
             <img src="/assets/rescue.png" alt="AI 智能自救砖界面">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Features Bento -->
-    <section class="section alt" id="features">
+    <!-- Features Bubble Bento -->
+    <section class="section" id="features">
       <div class="wrap">
-        <div class="secHead">
-          <span class="pill">ALL-IN-ONE TOOLBOX</span>
-          <h2>六大核心工作模块，告别工具堆砌</h2>
-          <p>专为玩机爱好者、刷机新手与一线维修玩家打磨，纯原生 WinForms + WebView2，无广告、无后台驻留、无遥测。</p>
+        <div class="secHead reveal">
+          <span class="bubblePill">ALL-IN-ONE TOOLBOX</span>
+          <h2>六大核心气泡模块，一站式搞定</h2>
+          <p>原生 WinForms + WebView2 打造，轻快顺滑、无广告、无后台驻留、无遥测上报。</p>
         </div>
-        <div class="bento">
-          <article class="card">
-            <div class="cardIcon em">QC</div>
+
+        <div class="bentoBubbles">
+          <article class="bubbleCard podCard jelly reveal" style="--d:40ms">
+            <div class="gemOrb em">QC</div>
             <h3>高通 9008 提取与字库备份</h3>
-            <p>内置开源 <code>edl-ng 1.6.0</code> 与 23 品牌 466 套高通引导资源包。支持 <code>[通用]-[AUTO]</code> 自动识别 UFS / eMMC、按 LUN 分组读取 GPT、加载 <code>rawprogram*.xml</code>、批量回读、一键字库备份并自动生成 XML。</p>
+            <p>内置开源 <code>edl-ng 1.6.0</code> 与 23 品牌 466 套高通引导资源包。支持 <code>[通用]-[AUTO]</code> 自动识别 UFS / eMMC、按 LUN 分组读取 GPT、加载 <code>rawprogram*.xml</code>、批量回读与一键字库备份。</p>
           </article>
-          <article class="card">
-            <div class="cardIcon vi">MTK</div>
+
+          <article class="bubbleCard podCard jelly reveal" style="--d:110ms">
+            <div class="gemOrb vi">MTK</div>
             <h3>联发科 MTK 提取与字库备份</h3>
-            <p>内置 Rust 原生单文件 <code>Penumbra Antumbra 2.0.0</code> 与 6 品牌 80 套 DA/Preloader 配置。支持 V5/V6 机型读取 PGPT、一键跳过 <code>userdata/super</code> 字库备份、自定义偏移回读与 Scatter 线刷。</p>
+            <p>内置 Rust 原生单文件 <code>Penumbra Antumbra 2.0.0</code> 与 6 品牌 80 套 DA/Preloader 配置。支持 V5/V6 机型读取 PGPT、一键跳过 <code>userdata/super</code> 字库备份、偏移回读与 Scatter 线刷。</p>
           </article>
-          <article class="card">
-            <div class="cardIcon bl">ADB</div>
+
+          <article class="bubbleCard podCard jelly reveal" style="--d:180ms">
+            <div class="gemOrb bl">ADB</div>
             <h3>ADB Shell 流式分区提取</h3>
-            <p>支持已 Root 系统（Magisk / KernelSU / APatch）及 TWRP / OrangeFox Recovery。一键扫描 <code>/dev/block/.../by-name</code>，通过 <code>adb exec-out</code> 直接流式导出至电脑硬盘，零占用手机存储，自动生成 SHA-256 清单。</p>
+            <p>适配已 Root 系统（Magisk / KernelSU / APatch）及 TWRP / OrangeFox Recovery。一键扫描 <code>by-name</code> 分区并通过 <code>adb exec-out</code> 直接流式导出到电脑，零占用手机空间，自动生成 SHA-256 清单。</p>
           </article>
-          <article class="card">
-            <div class="cardIcon am">CMD</div>
+
+          <article class="bubbleCard podCard jelly reveal" style="--d:80ms">
+            <div class="gemOrb am">CMD</div>
             <h3>独立彩色 CMD 命令行</h3>
-            <p>一键呼出原生黑底彩色命令行窗口，附常用 ADB / Fastboot 指令速查表与黄色 <code>[命令]</code> 提示符，自动注入 <code>adb</code>、<code>fastboot</code>、<code>edl-ng</code>、<code>antumbra</code>、<code>payload-dumper-go</code> 环境变量，支持拖入镜像即刷。</p>
+            <p>一键呼出原生黑底彩色命令行窗口，附常用 ADB / Fastboot 指令速查表与黄色 <code>[命令]</code> 提示符，自动注入 <code>adb</code>、<code>fastboot</code>、<code>edl-ng</code>、<code>antumbra</code>、<code>payload-dumper-go</code> 环境，支持拖入镜像即刷。</p>
           </article>
-          <article class="card">
-            <div class="cardIcon ro">BL</div>
-            <h3>多品牌官方 BL 解锁与状态检测</h3>
-            <p>覆盖小米（官方 Mi Unlock）、一加（90 款精准 SKU）、联想/拯救者/小新（官方 ZUI <code>sn.img</code> 两步解锁）、摩托罗拉（自动拼接 <code>get_unlock_data</code>）、Pixel 与国产机型标准 Fastboot，支持一键查高通/联发科锁状态。</p>
+
+          <article class="bubbleCard podCard jelly reveal" style="--d:150ms">
+            <div class="gemOrb ro">BL</div>
+            <h3>多品牌官方 BL 解锁与查锁</h3>
+            <p>覆盖小米（Mi Unlock）、一加（90 款精准 SKU）、联想/拯救者/小新（官方 ZUI <code>sn.img</code> 两步解锁）、摩托罗拉（自动拼接 <code>get_unlock_data</code>）、Pixel 与国产机型标准 Fastboot，支持一键查询锁状态。</p>
           </article>
-          <article class="card">
-            <div class="cardIcon te">ZIP</div>
+
+          <article class="bubbleCard podCard jelly reveal" style="--d:220ms">
+            <div class="gemOrb te">ZIP</div>
             <h3>全品牌 OTA 解包 · 驱动 · 投屏 · Root</h3>
-            <p>内置 <code>payload-dumper-go 2.1.0</code> 一键解包任意品牌卡刷包提取 <code>boot/init_boot</code>；内置 <code>scrcpy</code> USB 投屏录制、小米/Google 驱动一键安装，以及 Magisk / KernelSU / KSU Next / APatch / Shizuku 校验下载。</p>
+            <p>内置 <code>payload-dumper-go 2.1.0</code> 一键解包任意品牌卡刷包提取 <code>boot/init_boot</code>；内置 <code>scrcpy</code> USB 投屏录制、小米/Google 驱动一键安装，以及主流 Root 管理器校验下载。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Download Section -->
+    <!-- Download Section (ZERO public download counts!) -->
     <section class="section" id="download">
       <div class="wrap">
-        <div class="secHead">
-          <span class="pill accent">免费下载 · 开源透明</span>
+        <div class="secHead reveal">
+          <span class="bubblePill accent"><i class="pulseDot"></i>免费下载 · 开源透明</span>
           <h2>下载东禾工具箱 <span id="dlVersion">v1.7.0</span></h2>
-          <p>支持 Windows 10 / 11 x64（需 Microsoft Edge WebView2 运行时，Windows 11 默认自带）。解压后双击 <code>donghe.exe</code> 即可启动。</p>
+          <p>支持 Windows 10 / 11 x64（需 Microsoft Edge WebView2 运行时，Windows 11 默认自带）。解压后双击 <code>donghe.exe</code> 即可使用。</p>
         </div>
 
         <div class="dlGrid">
-          <div class="dlCard featured">
-            <div class="dlTop">
-              <div>
-                <span class="pill accent">推荐 · 开箱即用</span>
-                <h3>Windows x64 正式分享版</h3>
-              </div>
+          <div class="bubbleCard dlBubble featured reveal" style="--d:60ms">
+            <div class="dlHead">
+              <span class="bubblePill accent">推荐 · 开箱即用</span>
+              <h3>Windows x64 正式分享版</h3>
             </div>
             <p class="dlDesc">已完整内附 Google 官方 <code>platform-tools 37.0.3</code>、<code>edl-ng 1.6.0</code>、<code>antumbra 2.0.0</code>、<code>payload-dumper-go 2.1.0</code>、高通/联发科双引导资源包与独立彩色 CMD，解压即可离线使用。</p>
-            <div class="dlMeta">
-              <span>文件名：<code id="win64Name">donghe-Windows-x64.zip</code></span>
-              <span>大小：<b id="win64Size">128.8 MB</b></span>
+            <div class="dlMetaRow">
+              <span class="metaChip">文件 <b id="win64Name">donghe-Windows-x64.zip</b></span>
+              <span class="metaChip">体积 <b id="win64Size">128.8 MB</b></span>
             </div>
-            <div class="shaBox">
+            <div class="shaBubble">
               <span>SHA-256</span>
               <code id="win64Sha">f4932f9f38ff9c8f939506528d2c23060d2427892b7afb783cdb160bce5e2081</code>
-              <button class="btn text sm" data-copy-el="win64Sha">复制</button>
+              <button class="qBtn soft sm jelly" type="button" data-copy-el="win64Sha">复制</button>
             </div>
-            <div class="dlActions">
-              <a class="btn primary lg full" id="dlWin64Btn" href="/api/download/win64">立即下载正式版 (ZIP)</a>
-            </div>
+            <a class="qBtn primary lg full jelly" id="dlWin64Btn" href="/api/download/win64">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+              立即下载正式版 (ZIP)
+            </a>
           </div>
 
-          <div class="dlCard">
-            <div class="dlTop">
-              <div>
-                <span class="pill">开发者 / 自行编译</span>
-                <h3>完整开源源码包</h3>
-              </div>
+          <div class="bubbleCard dlBubble reveal" style="--d:140ms">
+            <div class="dlHead">
+              <span class="bubblePill">开发者 / 自行编译</span>
+              <h3>完整开源源码包</h3>
             </div>
             <p class="dlDesc">包含全部 C# 后端源码、WebView2 前端界面代码、离线机型库、一键 PowerShell 构建脚本 <code>build.ps1</code> 及 200 项自动化单元测试，支持系统自带 .NET Framework 4.8 直接编译。</p>
-            <div class="dlMeta">
-              <span>文件名：<code id="srcName">donghe-源码.zip</code></span>
-              <span>大小：<b id="srcSize">3.3 MB</b></span>
+            <div class="dlMetaRow">
+              <span class="metaChip">文件 <b id="srcName">donghe-source-v1.7.0.zip</b></span>
+              <span class="metaChip">体积 <b id="srcSize">3.3 MB</b></span>
             </div>
-            <div class="shaBox">
+            <div class="shaBubble">
               <span>SHA-256</span>
               <code id="srcSha">9ed6140bd6af360176f9a103f6133eb1da5fdd3d10992672a7cbdb8aad7c1f85</code>
-              <button class="btn text sm" data-copy-el="srcSha">复制</button>
+              <button class="qBtn soft sm jelly" type="button" data-copy-el="srcSha">复制</button>
             </div>
-            <div class="dlActions">
-              <a class="btn outline lg full" id="dlSrcBtn" href="/api/download/source">下载源码包 (ZIP)</a>
-            </div>
+            <a class="qBtn glass lg full jelly" id="dlSrcBtn" href="/api/download/source">
+              下载完整源码包 (ZIP)
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section alt" id="contact">
+    <!-- Open Source & Author Section (No QQ group!) -->
+    <section class="section" id="about">
       <div class="wrap">
-        <div class="contactGrid">
-          <div class="contactCard">
-            <span class="pill">开源社区与支持</span>
-            <h3>GitHub 仓库 & 远程协助</h3>
-            <p>项目源码、版本更新记录与 Issue 反馈均托管在 GitHub，欢迎点亮 Star 支持项目持续维护！</p>
-            <div class="tipBox">
-              <b>温馨提示：</b>不会使用工具箱？也可在闲鱼搜索 <strong id="xianyuName">东禾OoO</strong>。请勿向任何人透露密码、验证码或账号凭据。
-            </div>
+        <div class="aboutGrid" id="aboutGrid">
+          <div class="bubbleCard aboutBubble reveal" style="--d:60ms">
+            <span class="bubblePill accent">OPEN SOURCE</span>
+            <h3>GitHub 开源仓库与版本更新</h3>
+            <p>项目全部核心代码、构建脚本与历史版本发布记录均公开托管在 GitHub，欢迎查阅代码、提交 Issue 反馈或点亮 Star 支持项目持续维护。</p>
             <div class="row">
-              <a class="btn primary" id="contactGithubBtn" href="https://github.com/YOUR_USERNAME/DongheToolbox" target="_blank" rel="noopener">访问 GitHub 仓库</a>
-              <button class="btn soft" id="copyXianyuBtn">复制闲鱼昵称</button>
+              <a class="qBtn primary jelly" id="contactGithubBtn" href="https://github.com/adong07/DongheToolbox" target="_blank" rel="noopener">
+                前往 GitHub 仓库
+              </a>
+              <a class="qBtn glass jelly" id="releaseGithubBtn" href="https://github.com/adong07/DongheToolbox/releases" target="_blank" rel="noopener">
+                查看历史版本 Releases
+              </a>
+            </div>
+          </div>
+
+          <div class="bubbleCard aboutBubble reveal" id="authorCard" style="--d:140ms">
+            <span class="bubblePill">作者支持</span>
+            <h3>联系作者</h3>
+            <p>遇到疑难机型适配、9008 引导问题或需要远程协助，可通过以下个人方式联系作者。</p>
+            <div class="contactChipRow">
+              <button class="contactChip jelly" id="xianyuChip" type="button" title="点击复制闲鱼昵称">
+                <small>闲鱼</small>
+                <strong id="xianyuName">东禾OoO</strong>
+              </button>
+            </div>
+            <div class="noteBubble">
+              安全提醒：请勿向任何人透露设备密码、短信验证码、恢复密钥或交出个人账号凭据。
             </div>
           </div>
         </div>
@@ -232,12 +283,14 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap footInner">
-      <div><b>donghe · 东禾工具箱</b> · 开源免费 Android 刷机与 AI 自救砖工作台</div>
-      <div class="footLinks">
-        <a id="footGithub" href="https://github.com/YOUR_USERNAME/DongheToolbox" target="_blank" rel="noopener">GitHub</a>
-        <span>·</span>
-        <a href="/admin.html">下载统计后台</a>
+    <div class="wrap">
+      <div class="footBubble">
+        <div><b>donghe · 东禾工具箱</b> · 开源免费 Android 刷机与 AI 自救砖工作台</div>
+        <div class="footLinks">
+          <a id="footGithub" href="https://github.com/adong07/DongheToolbox" target="_blank" rel="noopener">GitHub</a>
+          <span>·</span>
+          <a href="#download">免费下载</a>
+        </div>
       </div>
     </div>
   </footer>
