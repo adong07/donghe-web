@@ -95,8 +95,8 @@ function applyPublicData(d) {
   const fmt = n => Number(n || 0).toLocaleString('zh-CN');
   const _td=$('#totalDownloads'); if(_td)_td.textContent = fmt(d.total);
   const _sd=$('#stripDownloads'); if(_sd)_sd.textContent = fmt(d.total);
-  $('#win64Downloads').textContent = fmt(d.byFile?.win64 || 0);
-  $('#srcDownloads').textContent = fmt(d.byFile?.source || 0);
+  const _wd=$('#win64Downloads'); if(_wd)_wd.textContent = fmt(d.byFile?.win64 || 0);
+  const _srcd=$('#srcDownloads'); if(_srcd)_srcd.textContent = fmt(d.byFile?.source || 0);
 
   if (d.version) {
     $('#heroVersion').textContent = `${d.version} 正式版 · Windows x64`;
